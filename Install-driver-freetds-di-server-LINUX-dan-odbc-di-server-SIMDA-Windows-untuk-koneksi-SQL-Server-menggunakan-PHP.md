@@ -31,8 +31,10 @@
     Port = 1433
     tds version = 8.0
     client charset = UTF-8
+    instance = FOO
 ```
 1. `hostsimda` nantinya akan menjadi nama alias dari ip server SIMDA
+1. Referensi setting freetds.conf di https://www.freetds.org/userguide/freetdsconf.html
 
 ### Install dan setting ODBC driver di server linux
 
