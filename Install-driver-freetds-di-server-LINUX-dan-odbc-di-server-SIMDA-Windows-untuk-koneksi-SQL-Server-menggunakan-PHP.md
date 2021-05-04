@@ -11,7 +11,7 @@
 1. Masuk ke aplikasi Windows Firewall
 1. Klik Inbound Rules lalu klik New Rule
 1. Pilih Port
-1. Klik TCP lalu isikan tcp port SQL Server 1433
+1. Klik TCP lalu isikan tcp port SQL Server 1433. Sesuaikan port SQL Server sesuai settingan di server jika ada perubahan.
 1. Check list Domain, Private dan Public
 1. Ketik nama rule dan simpan
 
@@ -19,7 +19,9 @@
 
 1. `sudo apt-get install freetds-common freetds-bin unixodbc php-sybase`
 1. Testing koneksi freetds dengan perintah command line
+    - gunakan perintah : `tsql -LH 192.12.6.200` (untuk menampilkan detail koneksi ke server dengan port sql server) 
     - contoh : `tsql -S 192.12.1.112 -U sa -D simda_db`
+    - contoh untuk server yang menggunakan instaneName dan custom port : `tsql -S "192.12.6.200\BMD" -U sa -D SBMD -p 49157`
     - koneksi berhasil jika DSN ODBC sudah disetting di server windows
     - untuk keluar dari tsql ketik `exit` dan enter
 1. `nano /etc/freetds/freetds.conf` tambahkan settingah host di paling bawah file:
